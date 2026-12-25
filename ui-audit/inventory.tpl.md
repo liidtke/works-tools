@@ -1,6 +1,6 @@
 # 04 Inventory
 
-Every page of the main app and the accounting UI, and which shared components or hand-built equivalents it uses. Generated from the F# sources (`.tools/ui-audit/inventory.mjs`) and cross-checked with the crawl.
+Every page of the main app and the accounting UI, and which shared components or hand-built equivalents it uses. Generated from the F# sources (`~/Projects/works-tools/ui-audit/inventory.mjs`) and cross-checked with the crawl.
 
 Legend:
 

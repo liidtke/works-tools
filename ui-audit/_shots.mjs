@@ -1,4 +1,4 @@
-import { launch, context, settle, BASE } from "/home/aldo/Projects/works/.tools/ui-audit/lib/session.mjs";
+import { launch, context, settle, BASE } from "./lib/session.mjs";
 const { browser, org } = await launch();
 console.log("org", org);
 const ctx = await context(browser, "desktop", "light");
