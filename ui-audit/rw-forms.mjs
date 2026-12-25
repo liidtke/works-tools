@@ -1,0 +1,10 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const theme = process.argv[2] || "light";
+const { browser, page } = await open({ theme });
+const shot = async (n, url, after) => { await page.goto(BASE + url); await settle(page); if (after) await after(); await page.waitForTimeout(700); await page.screenshot({ path: `out/rw/formB-${n}.png` }); };
+await shot("sr-wiz", "/service-requests/create/1");
+await shot("ap-wiz", "/accounts-payable/create", async () => { /* step 1 */ });
+await shot("users-dlg", "/users", async () => { await page.locator("button:has-text('Criar Usuário')").first().click(); });
+await shot("aging", "/accounts-payable/aging");
+await shot("orders-wiz", "/accounts-receivable/orders/create");
+console.log(page.errs); await browser.close();

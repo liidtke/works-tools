@@ -1,0 +1,10 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const [theme = "light"] = process.argv.slice(2);
+const { browser, page } = await open({ w: "phone", theme });
+await page.goto(BASE + "/"); await settle(page); await page.waitForTimeout(800);
+await page.locator(".mobile-header button, .mobile-header summary").first().click(); await page.waitForTimeout(600);
+await page.screenshot({ path: `out/rw/msx-drawer-${theme}.png` });
+await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+await page.locator("#org-select-btn").first().click(); await page.waitForTimeout(600);
+await page.screenshot({ path: `out/rw/msx-org-${theme}.png` });
+await browser.close();

@@ -1,0 +1,11 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const theme = process.argv[2] || "light";
+const { browser, page } = await open({ w: "phone", theme });
+await page.goto(BASE + "/accounts-receivable/installments"); await settle(page); await page.waitForTimeout(1000);
+await page.locator(".document-list-item input[type=checkbox]").first().check(); await page.waitForTimeout(400);
+await page.screenshot({ path: `out/rw/mb-sel-${theme}.png` });
+await page.click("#receivable-installments-submit"); await settle(page); await page.waitForTimeout(1200);
+console.log(page.url());
+await page.screenshot({ path: `out/rw/mb-rcpt-create-${theme}.png`, fullPage: true });
+console.log(await page.evaluate(()=>document.documentElement.scrollWidth), page.errs);
+await browser.close();

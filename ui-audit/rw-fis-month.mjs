@@ -1,0 +1,14 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const { browser, page } = await open({});
+await page.goto(BASE + "/accounting/months"); await settle(page);
+await page.locator("button:visible").filter({ hasText: "Abrir mês" }).first().click();
+await page.waitForTimeout(600);
+await page.fill("#accounting-month-add-month", "2026-12");
+await page.locator("#accounting-month-add-company-input").click({force:true});
+await page.waitForTimeout(800);
+const opt = page.locator("dialog[open] [role=option]").first();
+await opt.dispatchEvent("mousedown");
+await page.locator("dialog[open] button[type=submit]").click();
+await page.waitForTimeout(1500); await settle(page);
+console.log(page.url());
+await browser.close();

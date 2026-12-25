@@ -1,0 +1,11 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const { browser, page } = await open({});
+await page.goto(BASE + "/service-requests/1"); await settle(page); await page.waitForTimeout(3500);
+const ta = page.locator("#request-comments-slot textarea");
+await ta.fill("Comentário de teste do review");
+console.log("disabled after fill:", await page.locator("#request-comments-slot button[type=submit]").isDisabled());
+await page.locator("#request-comments-slot button[type=submit]").click(); await page.waitForTimeout(1500);
+console.log("count", await page.locator(".comment-list li").count(), await page.locator("#request-comments-slot .conversation-header span").textContent());
+await page.locator("#activity").scrollIntoViewIfNeeded();
+await page.locator("#activity").screenshot({ path: "out/rw/comment-after.png" });
+console.log(page.errs); await browser.close();

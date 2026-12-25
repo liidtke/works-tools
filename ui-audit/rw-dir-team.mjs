@@ -1,0 +1,14 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const { browser, page } = await open({});
+await page.goto(BASE + "/teams"); await settle(page);
+await page.getByRole("button", { name: /Criar/ }).first().click();
+await page.waitForTimeout(800);
+await page.screenshot({ path: "out/rw/t-dialog.png" });
+const dlg = page.locator("dialog[open]");
+console.log(await dlg.locator("input,select,textarea").evaluateAll(els => els.map(e => e.name + ":" + e.type)));
+await dlg.locator("input[name=name]").fill("Equipe Teste");
+await dlg.locator("button[type=submit]").click();
+await page.waitForTimeout(1500);
+await page.goto(BASE + "/teams"); await settle(page);
+console.log(await page.locator("table tbody tr").allInnerTexts());
+await browser.close();

@@ -1,0 +1,63 @@
+{
+  "cookies": [
+    {
+      "name": "works.theme",
+      "value": "system",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1826740612.292335,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Works.Auth",
+      "value": "CfDJ8NpirosXLkVHkVbUHzZ-rtA763VYQ9u-uY3PaOcQENqfdNQ-gu9KhgFLnR9rTIYousRVcZ3n9cOo0BH_dkK3xRve5AI-m4V53mnnv_xAU9TtqCBt6Sn3D-tJXXX7jP-eCTsXcbje0x_iN8SI5huzabYb3Q6kqzphOOUCFCFP18trlOZRiaRwlnsHBWLdvI6LnuK_HSgSlGt81JOa3ynml45Wo9ua4fIbWAfPtUXpk1pBztaVP4jeboO8cuNnB_1dMS3diTOzf-VH0tpHxJtvFLXeEwi6oOm2AkS9yM23WVMLu77VaON0mN3ViDSFA4bBYhZtKbiKrB5wmc6QK66GBXxlqoe-0jW1RSApQSa-oB4RyBksb-1zy88jhnqxiafHgGRIGLP8EvT0Ngkli5km-fOK8AgIQ8k2evpp5wGorwYSEyiD6Qk9nB8gtsa9EjHj3nLc2vKWy_i0tb1iPMc9Pj9QVjHy7Z3fP-4lYt_oOWybf_vfdXhYiEVogjkDdFQoZvr0YUMFAX5mXCEpE3Byoo5ScznUc1MInxE9f74fHZ57cnW8ln9BNZRWFCd3EkMJY2fsStW6HWSsvdnnuXoKlVg7ypkpc1zShRVjqxeQjwmbsNg2LSynyU_9CIdeLRjSGVQggtTeqrlaTk_VqXXROXDm4yNDaQ-ag-zaS-dE14fEa0L_o3L_8Lvpgr5Hod9Yt77zkPeS3hGViWTxvWTahW5ZPJdNrZNmLSRXKkFtoWI9gvYygeysNAjraQnRJbISWQ",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1795809413.179518,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "works.organization.id",
+      "value": "3",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1826740613.568231,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "works.organization.name",
+      "value": "Org3",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1826740613.568292,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:5168",
+      "localStorage": [
+        {
+          "name": "works.organization.id",
+          "value": "3"
+        },
+        {
+          "name": "works.theme",
+          "value": "system"
+        },
+        {
+          "name": "works.organization.name",
+          "value": "Org3"
+        }
+      ]
+    }
+  ]
+}

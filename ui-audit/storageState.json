@@ -1,0 +1,63 @@
+{
+  "cookies": [
+    {
+      "name": "works.theme",
+      "value": "system",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1829415121.923079,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Works.Auth",
+      "value": "CfDJ8NpirosXLkVHkVbUHzZ-rtAca9tU460dpl1iBzQor7DzY0Vwb2VxGwy7K8B-JhsLcwQttNcuXwgRANYeoy2yrS--Jr598mjGccv4DswETp8wbSyN_6AiVkuNbQY7oxkN6JeIzlzLNRm3GkMTSRAnOaP4A06TrRozrWkuVdNAVcNgE48f6warW8IMdyhb5eUwzRM8b0q4Cg_Qh9Q7fP9z4pLHcEPEd0JCytrfHK6eetW84EOVjc4sj7n3mRASPJ8HbddrKqgD7CPvCB8Hphcmly4cPolLt_ft0quJxu3Gozpg9mSgk_dMYSmUvbWKzqDdsImB2kYjYdO-d_LiDkQPPYNYFURO1kqHQBzufGsetKN1tQ9MAmUYajsB9w8krfFCgvEihuVO9c10IHay3SDKloW524MdA0bGQHWzc3_Hod2FTdhfHUgkFAoO6djSrCxtCXc7Nda3eyiISL2SyW7N2JvKRvYIJouXj_zVHsqBPH5t-czcG7d_6km6I1rgJuTW6gpTm5kU4QoAw7ePnJcSW1Nv25oq8IS0ESsa_fBA4Ncsr_UUmfHqyhtKRDBCkZPuPvFGXEYQTkW439IxsP8O_NbE4vAxUGhMVLo_QfsL0bGByhFOvSrh624fLrpRJwH2pTtEURPlXrsIqDk4l4sB4ZZt52GD7P7s52AKgP51k1wBWCSaKOO058wNrCwnthFUBYzKHNx7SnzTIlhEOkLFdHVi17veFJoXiRUgilrB6YjY3DuxlifLxcARZyDEigcLjQ",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1798483921.881364,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "works.organization.id",
+      "value": "1",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1829415123.217458,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "works.organization.name",
+      "value": "DEFAULT",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1829415123.217511,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:5168",
+      "localStorage": [
+        {
+          "name": "works.organization.id",
+          "value": "1"
+        },
+        {
+          "name": "works.theme",
+          "value": "system"
+        },
+        {
+          "name": "works.organization.name",
+          "value": "DEFAULT"
+        }
+      ]
+    }
+  ]
+}

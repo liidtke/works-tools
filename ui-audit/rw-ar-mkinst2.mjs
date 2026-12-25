@@ -1,0 +1,10 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const { browser, page } = await open({ w: "desktop" });
+await page.goto(BASE + "/accounts-receivable/orders/4"); await settle(page); await page.waitForTimeout(2500);
+await page.locator("#order-contract-panel button:has-text('Adicionar'), #order-contract-panel button:has-text('Editar')").first().click();
+await page.waitForSelector("#receivable-schedule-dialog[open]"); await page.waitForTimeout(800);
+console.log(await page.locator("#receivable-schedule-dialog button").allInnerTexts());
+await page.locator("#receivable-schedule-dialog .currency-field").first().fill("50,00"); await page.locator("#receivable-schedule-dialog button:has-text('Salvar')").click();
+await page.waitForTimeout(2000);
+await page.screenshot({ path: "out/rw/mb-mk.png" });
+console.log(await page.locator("#receivable-message").innerText().catch(()=>""), page.errs); await browser.close();

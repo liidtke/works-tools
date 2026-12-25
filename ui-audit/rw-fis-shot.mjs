@@ -1,0 +1,10 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const [name, url, sel, w = "desktop", theme = "light"] = process.argv.slice(2);
+const { browser, page } = await open({ w, theme });
+await page.goto(BASE + url); await settle(page);
+await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 150)); } window.scrollTo(0,0); });
+await page.waitForTimeout(2500); await settle(page);
+await page.addStyleTag({ content: ".site-masthead,.section-nav{position:static!important}" });
+const el = page.locator(sel).first();
+await el.screenshot({ path: `out/rw/${name}.png` });
+console.log(page.errs); await browser.close();

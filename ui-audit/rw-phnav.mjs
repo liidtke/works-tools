@@ -1,0 +1,12 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const { browser, page } = await open({ w: "phone" });
+await page.goto(BASE + "/service-requests/1"); await settle(page); await page.waitForTimeout(3500);
+await page.locator(".page-hero__actions >> text=Mais ações").first().click(); await page.waitForTimeout(500);
+await page.screenshot({ path: "out/rw/phnav-more.png" });
+await page.keyboard.press("Escape"); await page.mouse.click(200, 300);
+await page.evaluate(() => window.scrollTo({ top: 1800, behavior: "instant" })); await page.waitForTimeout(600);
+await page.screenshot({ path: "out/rw/phnav-scrolled.png" });
+console.log(await page.evaluate(() => document.querySelector(".section-nav a[aria-current]")?.textContent + " navTop=" + Math.round(document.querySelector(".section-nav").getBoundingClientRect().top) + " hdr=" + Math.round(document.querySelector(".site-masthead").getBoundingClientRect().height)));
+await page.click('.section-nav a[href="#attachments"]'); await page.waitForTimeout(1200);
+await page.screenshot({ path: "out/rw/phnav-click.png" });
+console.log(page.errs); await browser.close();

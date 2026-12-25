@@ -1,0 +1,11 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const [name = "ms-nfe2", item = "Importar NF-e", theme = "light"] = process.argv.slice(2);
+const { browser, page } = await open({ w: "phone", theme });
+await page.goto(BASE + "/accounts-payable"); await settle(page); await page.waitForTimeout(800);
+await page.locator(`.page-hero button:visible`).filter({ hasText: "Importar" }).first().click();
+await page.waitForTimeout(400);
+await page.locator(`[role=menuitem]:visible, a:visible`).filter({ hasText: item }).first().click();
+await page.waitForTimeout(1500);
+await page.locator("dialog[open] h2").first().click(); await page.waitForTimeout(500);
+await page.screenshot({ path: `out/rw/${name}.png` });
+await browser.close();

@@ -1,0 +1,10 @@
+import { open, settle, BASE } from "./rw-lib.mjs";
+const [name, url, text, w = "desktop", theme = "light"] = process.argv.slice(2);
+const { browser, page } = await open({ w, theme });
+await page.goto(BASE + url); await settle(page);
+await page.locator(`button:visible, a.btn:visible`).filter({ hasText: text }).first().click();
+await page.waitForTimeout(800);
+const d = page.locator("dialog[open]").first();
+console.log(await d.evaluate(e => e.querySelector(".dialog-eyebrow")?.textContent + " | " + e.querySelector("h2")?.textContent));
+await page.screenshot({ path: `out/rw/${name}.png` });
+await browser.close();
